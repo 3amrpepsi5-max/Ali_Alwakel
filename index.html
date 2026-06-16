@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="الوكيل للستائر - بيع وتفصيل وتركيب الستائر بالمنيا. اتصل بنا: 01003402861" />
+  <meta name="theme-color" content="#1a0a2e" />
+  <title>الوكيل للستائر | بيع، تفصيل، وتركيب</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪟</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --dark: #0F0820;
+      --dark-mid: #1E1038;
+      --dark-card: #27154A;
+      --cream: #F5F0E8;
+      --text-muted: #9B8FBA;
+      --accent: #7B5EA7;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--dark);
+      color: var(--cream);
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 8, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--gold);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo span { color: var(--cream); font-weight: 400; font-size: 0.85rem; }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(123,94,167,0.25) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        var(--dark);
+    }
+
+    /* Curtain decoration */
+    .curtain-left, .curtain-right {
+      position: absolute;
+      top: 0;
+      width: 18vw;
+      max-width: 160px;
+      height: 100%;
+      pointer-events: none;
+    }
+    .curtain-left { right: 0; background: linear-gradient(to left, rgba(201,168,76,0.08), transparent); border-right: 2px solid rgba(201,168,76,0.2); }
+    .curtain-right { left: 0; background: linear-gradient(to right, rgba(201,168,76,0.08), transparent); border-left: 2px solid rgba(201,168,76,0.2); }
+
+    .curtain-left::before, .curtain-right::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 60px;
+      background: rgba(201,168,76,0.15);
+    }
+    .curtain-left::before { right: 0; border-radius: 0 0 0 40px; }
+    .curtain-right::before { left: 0; border-radius: 0 0 40px 0; }
+
+    .hero-content { position: relative; z-index: 1; max-width: 680px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--gold);
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      color: var(--cream);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      color: var(--text-muted);
+      margin: 1.2rem 0 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.35);
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.45); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--gold); display: block; }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* SECTIONS */
+    section { padding: 5rem 1.5rem; }
+
+    .section-eyebrow {
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* SERVICES */
+    #خدماتنا { background: var(--dark-mid); }
+
+    .services-header { margin-bottom: 3rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--dark-card);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: radial-gradient(circle, rgba(201,168,76,0.1), transparent 70%);
+      pointer-events: none;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(201,168,76,0.4);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.12);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: rgba(123,94,167,0.15);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+    }
+
+    /* GALLERY */
+    #معرض-أعمالنا { background: var(--dark); }
+
+    .gallery-header { margin-bottom: 2.5rem; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--dark-card);
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-item:hover { transform: scale(1.02); box-shadow: 0 10px 35px rgba(0,0,0,0.4); }
+
+    .gallery-placeholder {
+      width: 100%;
+      aspect-ratio: 4/3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(135deg, var(--dark-card), var(--dark-mid));
+      position: relative;
+    }
+
+    .gallery-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,8,32,0.8) 0%, transparent 50%);
+    }
+
+    .gallery-label {
+      position: absolute;
+      bottom: 0.75rem;
+      right: 0.75rem;
+      z-index: 1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cream);
+      background: rgba(15,8,32,0.7);
+      padding: 0.3rem 0.7rem;
+      border-radius: 50px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* WHY US */
+    #لماذا-نحن { background: var(--dark-mid); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    .why-item {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: rgba(201,168,76,0.05);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 16px;
+    }
+
+    .why-item .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .why-item h4 { font-size: 0.95rem; font-weight: 700; color: var(--gold); margin-bottom: 0.4rem; }
+    .why-item p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* BOOKING FORM */
+    #احجز-معاينة { background: var(--dark); }
+
+    .booking-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .booking-header { text-align: center; margin-bottom: 2.5rem; }
+
+    .form-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--dark-card);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: var(--cream);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      direction: rtl;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+    }
+
+    .form-group select option { background: var(--dark-mid); color: var(--cream); }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      border: none;
+      padding: 1rem;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-top: 0.5rem;
+    }
+
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    /* SUCCESS MESSAGE */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 2.5rem;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 20px;
+      margin-top: 1rem;
+    }
+    .success-msg.show { display: block; }
+    .success-msg .big-icon { font-size: 3rem; margin-bottom: 1rem; }
+    .success-msg h3 { color: var(--gold); font-size: 1.3rem; margin-bottom: 0.5rem; }
+    .success-msg p { color: var(--text-muted); font-size: 0.9rem; }
+
+    /* CONTACT BAR */
+    .contact-bar {
+      background: var(--dark-mid);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .contact-bar h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .contact-bar p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    .contact-link:hover { transform: translateY(-2px); }
+
+    .link-whatsapp {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .link-phone {
+      background: var(--dark-card);
+      color: var(--cream);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    footer span { color: var(--gold); }
+
+    /* FLOATING WHATSAPP */
+    .float-wa {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      z-index: 99;
+      background: #25D366;
+      color: #fff;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      animation: pulse-wa 2s infinite;
+    }
+
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 4px 35px rgba(37,211,102,0.8); }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      nav { padding: 0.8rem 1rem; }
+      .hero { padding: 6rem 1rem 3rem; }
+      .hero-stats { gap: 1.5rem; }
+      section { padding: 3.5rem 1rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .curtain-left, .curtain-right { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      🪟 الوكيل للستائر
+      <span>المنيا</span>
+    </a>
+    <a href="#احجز-معاينة" class="nav-cta">احجز معاينة</a>
+  </nav>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/201003402861" target="_blank" rel="noopener" class="float-wa" aria-label="واتساب">💬</a>
+
+  <!-- HERO -->
+  <section class="hero" id="الرئيسية">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="curtain-left" aria-hidden="true"></div>
+    <div class="curtain-right" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ المنيا - مصر</div>
+      <h1>
+        الوكيل للستائر
+        <em>الأناقة في كل نافذة</em>
+      </h1>
+      <p class="hero-sub">
+        متخصصون في بيع وتفصيل وتركيب الستائر بأعلى جودة وأفضل الأسعار.<br/>
+        نصل إليك في كل أنحاء المنيا.
+      </p>
+      <div class="hero-buttons">
+        <a href="#احجز-معاينة" class="btn-primary">📅 احجز معاينة مجانية</a>
+        <a href="https://wa.me/201003402861" target="_blank" rel="noopener" class="btn-secondary">💬 تواصل واتساب</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">+500</span><span class="stat-label">عميل راضٍ</span></div>
+        <div class="stat"><span class="stat-num">+10</span><span class="stat-label">سنوات خبرة</span></div>
+        <div class="stat"><span class="stat-num">24h</span><span class="stat-label">سرعة التنفيذ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="خدماتنا">
+    <div class="container">
+      <div class="services-header reveal">
+        <div class="section-eyebrow">ما نقدمه</div>
+        <h2 class="section-title">خدماتنا المتميزة</h2>
+        <p class="section-desc">كل ما تحتاجه من ستائر تحت سقف واحد — من الاختيار حتى التركيب.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <span class="service-icon">🛍️</span>
+          <h3>بيع ستائر جاهزة</h3>
+          <p>تشكيلة واسعة من الستائر الجاهزة بأنواعها وألوانها المتعددة لتناسب كل ذوق وميزانية.</p>
+          <span class="service-tag">توصيل داخل المنيا</span>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-icon">✂️</span>
+          <h3>تفصيل حسب الطلب</h3>
+          <p>نفصّل ستائرك بالمقاس الدقيق وبالقماش الذي تختاره، مع استشارة مجانية في التصميم.</p>
+          <span class="service-tag">ضمان الجودة</span>
+        </div>
+        <div class="service-card reveal">
+          <span class="service-icon">🔧</span>
+          <h3>فك وتركيب احترافي</h3>
+          <p>فريق متخصص لتركيب الستائر والقضبان بدقة عالية، مع خدمة الفك والنقل عند الانتقال.</p>
+          <span class="service-tag">نأتي إليك</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="معرض-أعمالنا">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <div class="section-eyebrow">أعمالنا</div>
+        <h2 class="section-title">معرض الستائر</h2>
+        <p class="section-desc">نماذج من أعمالنا المنفذة — ستائر رول، كلاسيك، مودرن، وأكثر.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item reveal">
+          <div class="gallery-placeholder" style="background:linear-gradient(135deg,#1E1038,#2D1B5E)">🪟</div>
+          <span class="gallery-label">ستائر رول</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a2a1a,#2a4a2a)">🌿</div>
+          <span class="gallery-label">ستائر كلاسيك</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="gallery-placeholder" style="background:linear-gradient(135deg,#2a1a0a,#5a3a1a)">☕</div>
+          <span class="gallery-label">ستائر خشبية</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a1a2a,#1a3a5a)">🌊</div>
+          <span class="gallery-label">ستائر شفافة</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="gallery-placeholder" style="background:linear-gradient(135deg,#2a0a2a,#5a1a5a)">🎭</div>
+          <span class="gallery-label">ستائر مودرن</span>
+        </div>
+        <div class="gallery-item reveal">
+          <div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a1a0a,#4a4a1a)">✨</div>
+          <span class="gallery-label">ستائر فاخرة</span>
+        </div>
+      </div>
+      <p style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-top:1.5rem;">
+        📸 أرسل لنا على واتساب لترى المزيد من أعمالنا الحقيقية
+      </p>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="لماذا-نحن">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:0.5rem">
+        <div class="section-eyebrow">مميزاتنا</div>
+        <h2 class="section-title">لماذا الوكيل للستائر؟</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal">
+          <div class="icon">🏆</div>
+          <h4>خبرة +10 سنوات</h4>
+          <p>نخبرة طويلة في السوق المحلي وثقة العملاء</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="icon">💰</div>
+          <h4>أسعار تنافسية</h4>
+          <p>جودة عالية بأسعار تناسب الجميع بدون مبالغة</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="icon">🚗</div>
+          <h4>نصل إليك</h4>
+          <p>خدمة المعاينة والتركيب في منزلك بالمنيا</p>
+        </div>
+        <div class="why-item reveal">
+          <div class="icon">🎨</div>
+          <h4>استشارة مجانية</h4>
+          <p>نساعدك في اختيار الألوان والتصميم المناسب</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="احجز-معاينة">
+    <div class="container">
+      <div class="booking-wrapper">
+        <div class="booking-header reveal">
+          <div class="section-eyebrow">تواصل معنا</div>
+          <h2 class="section-title">احجز معاينة مجانية</h2>
+          <p class="section-desc" style="margin:0 auto">أرسل بياناتك وسنتواصل معك خلال ساعات لتحديد موعد مناسب.</p>
+        </div>
+
+        <form id="bookingForm" class="form-grid reveal" novalidate>
+          <div class="form-group">
+            <label for="name">الاسم الكريم *</label>
+            <input type="text" id="name" name="name" placeholder="اكتب اسمك هنا" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">رقم الهاتف / واتساب *</label>
+            <input type="tel" id="phone" name="phone" placeholder="01xxxxxxxxx" required />
+          </div>
+          <div class="form-group">
+            <label for="service">الخدمة المطلوبة *</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>اختر نوع الخدمة</option>
+              <option value="شراء ستائر جاهزة">شراء ستائر جاهزة</option>
+              <option value="تفصيل ستائر">تفصيل ستائر حسب الطلب</option>
+              <option value="تركيب فقط">تركيب فقط</option>
+              <option value="فك وتركيب">فك وتركيب (عند الانتقال)</option>
+              <option value="استشارة">استشارة واختيار</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="address">المنطقة / العنوان</label>
+            <input type="text" id="address" name="address" placeholder="مثال: شارع النيل، المنيا" />
+          </div>
+          <div class="form-group">
+            <label for="notes">ملاحظات إضافية</label>
+            <textarea id="notes" name="notes" placeholder="مثال: عندي 3 غرف، أفضل الألوان الهادئة..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">📅 تأكيد الحجز عبر واتساب</button>
+          <p class="form-note">سيتم فتح واتساب مباشرة لإرسال طلبك ✓</p>
+        </form>
+
+        <div class="success-msg" id="successMsg">
+          <div class="big-icon">✅</div>
+          <h3>تم إرسال طلبك!</h3>
+          <p>تم فتح واتساب بتفاصيل طلبك. سنتواصل معك قريباً.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT BAR -->
+  <div class="contact-bar">
+    <h3>تواصل مباشرة مع إدارة الوكيل</h3>
+    <p>متاحون يومياً للرد على استفساراتك</p>
+    <div class="contact-links">
+      <a href="https://wa.me/201003402861" target="_blank" rel="noopener" class="contact-link link-whatsapp">
+        💬 واتساب: 01003402861
+      </a>
+      <a href="tel:+201003402861" class="contact-link link-phone">
+        📞 اتصل الآن
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>الوكيل للستائر</span> — المنيا، مصر | إدارة علي الوكيل</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+    }
+
+    // Booking form → WhatsApp
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const service = document.getElementById('service').value;
+      const address = document.getElementById('address').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!name || !phone || !service) {
+        alert('برجاء تعبئة الاسم والهاتف ونوع الخدمة');
+        return;
+      }
+
+      const msg = `مرحباً، أنا ${name}%0Aأريد الحجز لخدمة: ${service}%0Aرقم تواصلي: ${phone}${address ? '%0Aالعنوان: ' + address : ''}${notes ? '%0Aملاحظات: ' + notes : ''}%0A%0Aشكراً 🙏`;
+
+      window.open(`https://wa.me/201003402861?text=${msg}`, '_blank');
+
+      this.style.display = 'none';
+      document.getElementById('successMsg').classList.add('show');
+    });
+  </script>
+</body>
+</html>

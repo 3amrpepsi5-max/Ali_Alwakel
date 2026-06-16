@@ -1,0 +1,18 @@
+{
+  "name": "الوكيل للستائر",
+  "short_name": "الوكيل",
+  "description": "بيع وتفصيل وتركيب الستائر - المنيا",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F0820",
+  "theme_color": "#1a0a2e",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' fill='%231a0a2e'/><text y='140' x='20' font-size='140'>🪟</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
